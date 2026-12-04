@@ -61,6 +61,8 @@ class Publish(perforce_publish_path: String) : BuildType({
                         "${MacOS.arm64_Release.depParamRefs["env.GIT_TAG_HASH"]}",
                         "${MacOS.x64_Release.depParamRefs["env.GIT_TAG_HASH"]}",
                         "${Windows.Release.depParamRefs["env.GIT_TAG_HASH"]}",
+                        "${Linux.x64_Release.depParamRefs["env.GIT_TAG_HASH"]}",
+                        "${Linux.arm64_Release.depParamRefs["env.GIT_TAG_HASH"]}",
                     ])
                     if len(tags) > 1:
                         raise ValueError(f"Multiple different build tags have been detected {tags}")
@@ -209,6 +211,24 @@ class Publish(perforce_publish_path: String) : BuildType({
 
             artifacts {
                 artifactRules = "artifact.zip!**=>%perforce_path_to_publish_into%/${Windows.Release.depParamRefs["env.GIT_TAG_HASH"]}"
+            }
+        }
+        dependency(Linux.x64_Release) {
+            snapshot {
+                onDependencyFailure = FailureAction.FAIL_TO_START
+            }
+
+            artifacts {
+                artifactRules = "artifact.zip!**=>%perforce_path_to_publish_into%/${Linux.x64_Release.depParamRefs["env.GIT_TAG_HASH"]}"
+            }
+        }
+        dependency(Linux.arm64_Release) {
+            snapshot {
+                onDependencyFailure = FailureAction.FAIL_TO_START
+            }
+
+            artifacts {
+                artifactRules = "artifact.zip!**=>%perforce_path_to_publish_into%/${Linux.arm64_Release.depParamRefs["env.GIT_TAG_HASH"]}"
             }
         }
         artifacts(AbsoluteId("Infrastructure_MetaTeamCity_Tools_TeamcityChanges")) {
