@@ -47,8 +47,8 @@ void SettingsDialog::accept()
     {
         QMessageBox msg(this);
         msg.setIcon(QMessageBox::Warning);
-        msg.setText("Can not access auto save directory");
-        msg.setInformativeText(QString("Can not access auto save directory %1").arg(autoSave.absoluteFilePath()));
+        msg.setText("Cannot access auto save directory");
+        msg.setInformativeText(QString("Cannot access auto save directory %1").arg(autoSave.absoluteFilePath()));
         msg.exec();
         return;
     }
